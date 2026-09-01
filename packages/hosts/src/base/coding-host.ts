@@ -3,6 +3,7 @@ import type { CanonicalSkill } from "../../../core/src/types/skill.js";
 import type { GeneratedArtifact, HostCapabilities } from "../../../core/src/types/host.js";
 import type { HostAdapter, HostValidationResult, InstallBundle, WorkspaceBundle } from "./host-adapter.js";
 import { HUMAN_FIRST_RESPONSE_CONTRACT } from "./response-ux.js";
+import { generateSkillAssetArtifacts } from "./skill-assets.js";
 
 export abstract class CodingHostAdapter implements HostAdapter {
   abstract id: string;
@@ -11,12 +12,14 @@ export abstract class CodingHostAdapter implements HostAdapter {
   abstract capabilities: HostCapabilities;
 
   generateSkill(input: CanonicalSkill): GeneratedArtifact[] {
+    const targetDir = `generated/${this.id}/${input.domain}/${input.name}`;
     return [
       {
-        path: `generated/${this.id}/${input.domain}/${input.name}/SKILL.md`,
+        path: `${targetDir}/SKILL.md`,
         kind: "skill",
         content: this.renderSkill(input),
       },
+      ...generateSkillAssetArtifacts(input, targetDir),
     ];
   }
 

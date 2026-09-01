@@ -144,7 +144,7 @@ Founder Skills includes 30 canonical skills across:
 - **Launch** — positioning, landing page copy, pricing, launch plans
 - **Marketing + Sales** — messaging, SEO/GEO, CAC, pipeline review
 - **PMF** — PMF signal, north star, churn, retention, growth loops
-- **Operations** — focus, experiments, weekly review
+- **Operations** — daily brief, focus, experiments, weekly review
 - **Support + Scale** — support insights, first hire briefs
 
 It also includes lifecycle sequences for validation, build, launch, GTM, PMF recovery, and weekly operating rhythm. Meaningful cycles close with `compound` so learnings become reusable memory.

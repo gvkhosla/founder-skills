@@ -12,6 +12,7 @@ Core files:
 - optional `outputs.schema.json`
 - optional `reference.md`
 - optional `evals/` and `examples/`
+- optional executable or reference files listed in `assets` in `skill.yaml`
 
 The legacy compatibility pack now lives in `legacy/skills/`, but all new routing, host generation, and sequence validation should point here first.
 
