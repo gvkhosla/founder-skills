@@ -1,0 +1,23 @@
+name: founder-daily-brief
+description: Produces an evidence-based morning brief from today's calendar, GitHub, and recent local Git activity. Use when the founder asks what to work on today or needs an honest daily reset. Returns docs/founder-work/daily-briefs/YYYY-MM-DD.md.
+invocations:
+  - Give me my founder daily brief
+  - What should I work on today?
+  - Run my morning brief
+outputs:
+  - docs/founder-work/daily-briefs/YYYY-MM-DD.md
+feeds_into:
+  - truth-memo.md
+  - focus-plan.md
+checks:
+  - evidence_cited
+  - one_primary_focus
+  - no_invented_facts
+supported_hosts:
+  - pi
+  - codex
+  - opencode
+  - openclaw
+  - hermes
+assets:
+  - bin/collect-facts.sh

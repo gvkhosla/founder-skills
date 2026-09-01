@@ -13,6 +13,7 @@ interface SkillFrontmatter {
   checks?: string[];
   readiness_gate?: string;
   supported_hosts?: string[];
+  assets?: string[];
 }
 
 function isDirectory(entryPath: string): boolean {
@@ -46,6 +47,8 @@ export function loadCanonicalSkill(skillDir: string, domain: string): CanonicalS
     checks: raw.checks ?? [],
     readinessGate: raw.readiness_gate,
     supportedHosts: raw.supported_hosts,
+    sourceDir: skillDir,
+    assets: raw.assets ?? [],
   };
 }
 

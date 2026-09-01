@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add `founder-daily-brief`: a local-first daily operating review grounded in calendar, GitHub, and Git facts.
+- Let canonical skills ship declared text assets to coding-agent hosts, so skills can include deterministic helpers without losing them during installation.
+
 ## 0.5.0 — Canonical skills and responsive brand refresh
 
 - Rename the front-door skill to `co-founder` and the cycle-closing skill to `compound`.

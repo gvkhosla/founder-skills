@@ -4,6 +4,7 @@ import type { GeneratedArtifact } from "../../../core/src/types/host.js";
 import { capabilityMatrix } from "../base/capability-matrix.js";
 import type { HostAdapter, HostValidationResult, InstallBundle, WorkspaceBundle } from "../base/host-adapter.js";
 import { HUMAN_FIRST_RESPONSE_CONTRACT } from "../base/response-ux.js";
+import { generateSkillAssetArtifacts } from "../base/skill-assets.js";
 
 export class OpenClawAdapter implements HostAdapter {
   id = "openclaw";
@@ -12,12 +13,14 @@ export class OpenClawAdapter implements HostAdapter {
   capabilities = capabilityMatrix.openclaw;
 
   generateSkill(input: CanonicalSkill): GeneratedArtifact[] {
+    const targetDir = `generated/openclaw/skills/${input.name}`;
     return [
       {
-        path: `generated/openclaw/skills/${input.name}/SKILL.md`,
+        path: `${targetDir}/SKILL.md`,
         kind: "skill",
         content: this.renderNativeSkill(input),
       },
+      ...generateSkillAssetArtifacts(input, targetDir),
     ];
   }
 

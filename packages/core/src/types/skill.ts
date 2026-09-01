@@ -11,4 +11,6 @@ export interface CanonicalSkill {
   checks: string[];
   readinessGate?: string;
   supportedHosts?: string[];
+  sourceDir?: string;
+  assets?: string[];
 }

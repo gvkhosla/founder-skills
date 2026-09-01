@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { loadAllCanonicalSkills } from "../../packages/core/src/loaders/index.js";
 import { getDefaultHostAdapters } from "../../packages/hosts/src/index.js";
 
 const adapters = getDefaultHostAdapters();
@@ -97,4 +98,16 @@ test("coding-host adapters can emit starter workspace state files", () => {
   assert.ok(artifacts.some((artifact) => artifact.path.endsWith("generated/pi/workspace/project-instructions.md")));
   assert.ok(artifacts.some((artifact) => artifact.path.endsWith("generated/pi/workspace/starter/.fs/company-state.json")));
   assert.ok(artifacts.some((artifact) => artifact.path.endsWith("generated/pi/workspace/starter/founder-context.md")));
+});
+
+test("coding-host adapters include declared skill assets", () => {
+  const dailyBrief = loadAllCanonicalSkills(process.cwd()).find((skill) => skill.name === "founder-daily-brief");
+  assert.ok(dailyBrief);
+
+  for (const adapter of adapters.filter((candidate) => candidate.hostClass === "coding-agent")) {
+    const artifacts = adapter.generateSkill(dailyBrief);
+    const collector = artifacts.find((artifact) => artifact.path.endsWith("/founder-daily-brief/bin/collect-facts.sh"));
+    assert.ok(collector, `${adapter.id} should include the daily brief collector`);
+    assert.ok(collector.content.includes("Deterministic facts for the Founder Daily Brief"));
+  }
 });
