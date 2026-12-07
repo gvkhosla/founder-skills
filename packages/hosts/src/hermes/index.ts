@@ -3,6 +3,7 @@ import { CodingHostAdapter } from "../base/coding-host.js";
 import type { CanonicalSkill } from "../../../core/src/types/skill.js";
 import type { GeneratedArtifact } from "../../../core/src/types/host.js";
 import type { InstallBundle } from "../base/host-adapter.js";
+import { generateSkillAssetArtifacts } from "../base/skill-assets.js";
 
 export class HermesAdapter extends CodingHostAdapter {
   id = "hermes";
@@ -10,12 +11,14 @@ export class HermesAdapter extends CodingHostAdapter {
   capabilities = capabilityMatrix.hermes;
 
   generateSkill(input: CanonicalSkill): GeneratedArtifact[] {
+    const targetDir = `generated/hermes/${input.domain}/${input.name}`;
     return [
       {
-        path: `generated/hermes/${input.domain}/${input.name}/SKILL.md`,
+        path: `${targetDir}/SKILL.md`,
         kind: "skill",
         content: this.renderSkill(input),
       },
+      ...generateSkillAssetArtifacts(input, targetDir),
     ];
   }
 
