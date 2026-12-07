@@ -136,7 +136,7 @@ npm test
 
 ## Included workflows
 
-Founder Skills includes 30 canonical skills across:
+Founder Skills includes 31 canonical skills across:
 
 - **Partner** — route the next move and compound learnings
 - **Strategy** — problem validation, customer hypothesis, MVP scope, assumptions
